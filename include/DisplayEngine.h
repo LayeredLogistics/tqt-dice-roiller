@@ -39,7 +39,7 @@ class DisplayEngine {
   bool isDisplayAsleep() const;
 
  private:
-  static constexpr size_t kGlitterCount = 22;
+  static constexpr size_t kGlitterCount = 28;
 
   TFT_eSPI tft_;
   TFT_eSprite canvas_;
@@ -57,9 +57,10 @@ class DisplayEngine {
                    float phaseAngle, int jitterX, int jitterY,
                    bool highlightCrit, bool highlightFail);
   void drawGlitterLayer(int cx, int cy, int radius, int jitterX, int jitterY,
-                      bool burstOut);
+                      bool burstOut, uint32_t frameCounter);
   void drawValueReadout(int value, DieType die, const SkinPalette& pal,
-                        int cx, int cy, int jitterX, int jitterY);
+                        int cx, int cy, int jitterX, int jitterY,
+                        bool highlightCrit, bool highlightFail);
 
   void drawSkinOutcomeOverlay(const RollOutcome& roll, const SkinPalette& pal,
                               uint32_t elapsedSinceSettleMs,
